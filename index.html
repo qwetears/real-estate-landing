@@ -21,6 +21,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"ПРАЙМ ЭСТЕЙТ","description":"Студия элитной недвижимости Москвы и Подмосковья.","address":{"@type":"PostalAddress","addressLocality":"Москва","streetAddress":"Пресненская наб., 12, башня Федерация"},"telephone":"+7 (495) 120-38-90","areaServed":["Москва","Московская область"],"openingHours":["Mo-Fr 10:00-20:00"]}
 </script>
+<noscript><style>.reveal{opacity:1;transform:none}.stat-value::after{transform:scaleX(1)}</style></noscript>
 <style>
 /* ============ ТЕМЫ: тихая роскошь ============ */
 :root{
@@ -210,11 +211,26 @@ h2{font:600 clamp(28px,3.6vw,44px)/1.16 var(--font-d);letter-spacing:-.01em}
 .creed blockquote{font:500 italic clamp(24px,3.2vw,38px)/1.4 var(--font-d);color:var(--text);margin-bottom:18px}
 .creed blockquote em{color:var(--brass-strong)}
 .creed cite{display:block;font:700 12px var(--font-b);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-style:normal;margin-bottom:34px}
-.creed-text{color:var(--muted);font-size:16.5px;max-width:640px;margin-bottom:52px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);padding-top:40px}
-.stat b{font:600 clamp(34px,4vw,52px)/1 var(--font-d);color:var(--text)}
-.stat b em{font-size:.6em;margin-left:2px}
-.stat span{display:block;color:var(--muted);font-size:13.5px;margin-top:10px;max-width:180px}
+.creed-text{color:var(--muted);font-size:16.5px;max-width:640px;margin-bottom:56px}
+/* --- крупные выделяющиеся цифры --- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:46px}
+.stat{position:relative;min-width:0}
+.stat + .stat{border-left:1px solid var(--line);padding-left:28px}
+.stat-value{position:relative;display:flex;align-items:baseline;gap:8px;padding-bottom:16px;
+  font:600 clamp(46px,5.6vw,78px)/0.95 var(--font-d);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.stat-value::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:64px;
+  background:linear-gradient(90deg,var(--brass),transparent);transform:scaleX(0);transform-origin:left;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1) .25s}
+.stats.in .stat-value::after{transform:scaleX(1)}
+.stat:nth-child(2) .stat-value::after{transition-delay:.4s}
+.stat:nth-child(3) .stat-value::after{transition-delay:.55s}
+.stat:nth-child(4) .stat-value::after{transition-delay:.7s}
+.stat-num{display:inline-block;background:linear-gradient(175deg,var(--text) 22%,var(--brass-strong) 108%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 26px var(--btn-glow));transition:filter .35s ease,transform .35s ease}
+.stat:hover .stat-num{transform:translateY(-3px);filter:drop-shadow(0 10px 34px var(--btn-glow)) brightness(1.08)}
+.stat-value em{font-size:.5em;line-height:1;letter-spacing:0}
+.stat-label{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:14px;max-width:210px}
 /* ============ УСЛУГИ ============ */
 .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
 .svc{display:flex;gap:20px;padding:32px 26px;border-bottom:1px solid var(--line)}
@@ -345,7 +361,9 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
 /* ============ АДАПТИВ ============ */
 @media (max-width:1080px){
   .prop-grid,.posts-grid{grid-template-columns:repeat(2,1fr)}
-  .stats{grid-template-columns:repeat(2,1fr);gap:32px 20px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:36px 24px}
+  .stat + .stat{border-left:0;padding-left:0}
+  .stat:nth-child(even){border-left:1px solid var(--line);padding-left:24px}
   .lead-panel{grid-template-columns:1fr;padding:38px 26px;gap:38px}
   .contacts-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -389,6 +407,10 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
   .pd-art{height:200px}
   .logo-name{font-size:13px}
   .section-head{margin-bottom:30px}
+  .stats{gap:30px 18px;padding-top:36px}
+  .stat:nth-child(even){padding-left:18px}
+  .stat-value{font-size:clamp(42px,11vw,56px);gap:6px}
+  .stat-label{font-size:12.5px;margin-top:12px}
 }
 @media (max-height:520px) and (orientation:landscape){
   .hero{padding-top:calc(var(--head-h) + var(--safe-t) + 28px)}
@@ -397,11 +419,13 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
 @media (hover:none){
   .prop:hover,.post:hover,.btn:hover,.soc:hover{transform:none;box-shadow:none}
   .prop:hover .prop-img,.prop:hover .art-fallback{transform:none}
+  .stat:hover .stat-num{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .stat-value::after{transform:scaleX(1)}
 }
 </style>
 </head>
@@ -666,10 +690,22 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
       <p class="creed-text">Делать правильно для тех, кто нам доверяет, — не стратегия. Это единственный способ работы, который мы знаем. Мы не продаём метры: мы отвечаем за то, каким будет ваш свет по утрам, ваша тишина по вечерам и стоимость вашего актива через десять лет.</p>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b><span data-count="17">0</span></b><span>лет на премиум-рынке Москвы</span></div>
-      <div class="stat"><b><span data-count="480">0</span><em>+</em></b><span>проведённых сделок</span></div>
-      <div class="stat"><b><span data-count="12">0</span><em>млрд ₽</em></b><span>активов под управлением</span></div>
-      <div class="stat"><b><span data-count="96">0</span><em>%</em></b><span>клиентов приходят по рекомендации</span></div>
+      <div class="stat">
+        <b class="stat-value"><span class="stat-num" data-count="17">17</span></b>
+        <span class="stat-label">лет на премиум-рынке Москвы</span>
+      </div>
+      <div class="stat">
+        <b class="stat-value"><span class="stat-num" data-count="480">480</span><em>+</em></b>
+        <span class="stat-label">проведённых сделок</span>
+      </div>
+      <div class="stat">
+        <b class="stat-value"><span class="stat-num" data-count="12">12</span><em>млрд ₽</em></b>
+        <span class="stat-label">активов под управлением</span>
+      </div>
+      <div class="stat">
+        <b class="stat-value"><span class="stat-num" data-count="96">96</span><em>%</em></b>
+        <span class="stat-label">клиентов приходят по рекомендации</span>
+      </div>
     </div>
   </div>
 </section>
