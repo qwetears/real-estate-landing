@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JsPsHD1b0pU9BVD1fjPjUXFicB0b8XUck+ud8F5iS04=' 'sha256-dE/wc/VWOgbulwAHC7B/S8M1tlxsKbRLzWFSmK7K8Vo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: file: https://images.unsplash.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#12140F">
 <title>ПРАЙМ ЭСТЕЙТ — элитная недвижимость Москвы и Подмосковья | Квартиры, пентхаусы, резиденции</title>
@@ -66,7 +66,8 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{
 /* ============ БАЗА ============ */
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + var(--safe-t) + 16px);-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + var(--safe-t) + 16px);-webkit-tap-highlight-color:transparent;
+  scrollbar-color:var(--brass-border) var(--bg2);scrollbar-width:thin}
 body{background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:var(--noise-o);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -77,6 +78,12 @@ button{font-family:inherit;color:inherit}
 a,button,summary{touch-action:manipulation}
 ::selection{background:var(--brass);color:var(--brass-ink)}
 :focus-visible{outline:2px solid var(--brass-strong);outline-offset:3px;border-radius:4px}
+/* скроллбары в палитре сайта */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--brass-border);border-radius:999px;border:2px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+::-webkit-scrollbar-corner{background:var(--bg2)}
 .container{max-width:1200px;margin:0 auto;padding:0 22px}
 .ic{width:22px;height:22px;flex:none}
 .ic-sm{width:16px;height:16px}
@@ -127,7 +134,7 @@ body.nav-open .burger .i-x{display:block}
 .hero{position:relative;padding:calc(var(--head-h) + var(--safe-t) + 70px) 0 0;overflow:hidden;
   background:radial-gradient(800px 460px at 78% 0%,var(--hero-glow),transparent 65%)}
 .hero-watermark{position:absolute;right:-20px;top:60px;font:800 clamp(110px,17vw,230px)/1 var(--font-d);
-  color:transparent;-webkit-text-stroke:1px var(--wm);letter-spacing:.06em;pointer-events:none;user-select:none}
+  color:transparent;-webkit-text-stroke:1px var(--wm);letter-spacing:.06em;pointer-events:none;user-select:none;will-change:transform}
 .hero .container{position:relative}
 .hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
 .hero h1{font:600 clamp(36px,6vw,72px)/1.12 var(--font-d);letter-spacing:-.01em;max-width:880px;margin-bottom:24px}
@@ -352,6 +359,7 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
   .nav a:last-child{border-bottom:0}
   .section{padding:72px 0}
   .prop-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px;margin:0 -22px;padding-left:22px;padding-right:22px;scrollbar-width:thin}
+  .prop-grid::-webkit-scrollbar{height:8px}
   .prop{flex:0 0 82%;scroll-snap-align:start}
   .cat-hint{display:block}
   .sort-wrap{margin-left:0;width:100%}
@@ -412,7 +420,6 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-  <!-- Архитектурные иллюстрации (fallback при недоступности фото) -->
   <symbol id="art-apt" viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
     <path d="M20 225h360"/><rect x="140" y="45" width="120" height="180"/>
     <path d="M140 85h120M140 125h120M140 165h120M180 45v180M220 45v180"/>
@@ -490,7 +497,7 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-watermark" aria-hidden="true">PRIME</div>
+  <div class="hero-watermark" id="watermark" aria-hidden="true">PRIME</div>
   <div class="container">
     <div class="hero-badges">
       <span class="chip chip-brass"><svg class="ic ic-sm"><use href="#i-pin"/></svg>Москва и Подмосковье</span>
@@ -768,7 +775,7 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> ПРАЙМ ЭСТЕЙТ · Демо-сайт: объекты и цифры вымышлены, фото иллюстративные (Unsplash), не является публичной офертой · Без cookie</span>
+      <span>© <span id="year">2026</span> ПРАЙМ ЭСТЕЙТ · Демо-сайт: объекты и цифры вымышлены, фото иллюстративные, не является публичной офертой · Без cookie</span>
       <button class="link-btn" type="button" data-privacy>Политика конфиденциальности</button>
     </div>
   </div>
@@ -868,9 +875,14 @@ if(window.self!==window.top){
 var toast=$('#toast'),toastTimer;
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},3200);}
 
-/* Шапка + наверх */
-var header=$('#header'),toTop=$('#toTop'),ticking=false;
-function onScroll(){header.classList.toggle('scrolled',window.scrollY>10);toTop.classList.toggle('show',window.scrollY>700);}
+/* Шапка + наверх + лёгкий параллакс водяного знака */
+var header=$('#header'),toTop=$('#toTop'),watermark=$('#watermark'),ticking=false;
+function onScroll(){
+  var y=window.scrollY;
+  header.classList.toggle('scrolled',y>10);
+  toTop.classList.toggle('show',y>700);
+  if(watermark&&!reduceMotion&&y<900)watermark.style.transform='translateY('+(y*0.18)+'px)';
+}
 window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false;});}},{passive:true});
 onScroll();
 toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});});
@@ -950,27 +962,27 @@ if('IntersectionObserver' in window&&!reduceMotion){
 function fmt(n){return n.toLocaleString('ru-RU');}
 function plural(n,f){var a=n%10,b=n%100;if(a===1&&b!==11)return f[0];if(a>=2&&a<=4&&(b<12||b>14))return f[1];return f[2];}
 var PROPERTIES=[
- {id:'khamovniki',cat:'apt',status:'Эксклюзив',title:'Квартира в Хамовниках',loc:'Москва, Хамовники · ул. Ефремова',price:68500000,img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70',alt:'Светлая гостиная современной квартиры с панорамными окнами',
+ {id:'khamovniki',n:1,cat:'apt',status:'Эксклюзив',title:'Квартира в Хамовниках',loc:'Москва, Хамовники · ул. Ефремова',price:68500000,img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70',alt:'Светлая гостиная современной квартиры с панорамными окнами',
   meta:[['Площадь','112 м²'],['Комнаты','3'],['Этаж','7 из 12'],['Год дома','2019'],['Потолки','3,2 м'],['Паркинг','2 места']],
   desc:'Видовая квартира в клубном доме в тихом переулке Хамовников. Панорамные окна на парк, мастер-спальня с гардеробной, кухня-гостиная 42 м². Дом с консьержем и подземным паркингом, до метро «Фрунзенская» — 6 минут пешком.',
   features:['Вид на парк','Консьерж 24/7','Подземный паркинг','Кладовая']},
- {id:'city-pent',cat:'pent',status:'Эксклюзив',title:'Пентхаус в Москва-Сити',loc:'Москва, Пресненская наб. · башня «Федерация»',price:185000000,img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=70',alt:'Вечерняя панорама небоскрёбов делового центра с высоты',
+ {id:'city-pent',n:2,cat:'pent',status:'Эксклюзив',title:'Пентхаус в Москва-Сити',loc:'Москва, Пресненская наб. · башня «Федерация»',price:185000000,img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=70',alt:'Вечерняя панорама небоскрёбов делового центра с высоты',
   meta:[['Площадь','210 м²'],['Комнаты','5'],['Этаж','62 из 65'],['Год дома','2016'],['Потолки','3,6 м'],['Терраса','40 м²']],
   desc:'Двухуровневый пентхаус с террасой и панорамой 360° на Москву. Дизайнерская отделка Minotti, приватный лифт, два машиноместа. Консьерж-сервис уровня пятизвёздочного отеля, прямой доступ к инфраструктуре башни.',
   features:['Панорама 360°','Терраса 40 м²','Приватный лифт','Спа и бассейн в башне']},
- {id:'barvikha',cat:'house',status:'Закрытая продажа',title:'Резиденция в Барвихе',loc:'МО, Рублёво-Успенское ш. · 12 км от МКАД',price:240000000,img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=70',alt:'Современная загородная резиденция с бассейном в вечерней подсветке',
+ {id:'barvikha',n:3,cat:'house',status:'Закрытая продажа',title:'Резиденция в Барвихе',loc:'МО, Рублёво-Успенское ш. · 12 км от МКАД',price:240000000,img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=70',alt:'Современная загородная резиденция с бассейном в вечерней подсветке',
   meta:[['Дом','620 м²'],['Участок','25 соток'],['Спальни','6'],['Год дома','2021'],['Бассейн','25 м'],['Гараж','3 авто']],
   desc:'Современная резиденция в охраняемом посёлке Барвиха Хиллс. Архитектурный проект бюро Megabudka, панорамное остекление в пол, спа-зона с бассейном 25 метров, ландшафтный парк с вековыми соснами. Полная приватность.',
   features:['Охраняемый посёлок','Спа и бассейн','Ландшафтный парк','Дом персонала']},
- {id:'loft',cat:'apt',status:'Новое в каталоге',title:'Лофт на Красном Октябре',loc:'Москва, Берсеневская наб.',price:45900000,img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=70',alt:'Просторная гостиная лофта с высокими окнами и кирпичными стенами',
+ {id:'loft',n:4,cat:'apt',status:'Новое в каталоге',title:'Лофт на Красном Октябре',loc:'Москва, Берсеневская наб.',price:45900000,img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=70',alt:'Просторная гостиная лофта с высокими окнами и кирпичными стенами',
   meta:[['Площадь','96 м²'],['Комнаты','2'],['Этаж','4 из 5'],['Реконструкция','2015'],['Потолки','4,5 м'],['Паркинг','1 место']],
   desc:'Аутентичный лофт в здании бывшей кондитерской фабрики: кирпич 1905 года, потолки 4,5 метра, окна в пол с видом на Кремль и Москву-реку. Тихий двор, закрытая территория, гастрономия и галереи — в двух шагах.',
   features:['Вид на Кремль','Кирпич 1905 года','Потолки 4,5 м','Закрытая территория']},
- {id:'newriga',cat:'house',status:'Сдан в 2022',title:'Дом на Новой Риге',loc:'МО, Новорижское ш. · КП «Миллениум Парк»',price:95000000,img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70',alt:'Современный загородный дом в минималистичном стиле с зелёной лужайкой',
+ {id:'newriga',n:5,cat:'house',status:'Сдан в 2022',title:'Дом на Новой Риге',loc:'МО, Новорижское ш. · КП «Миллениум Парк»',price:95000000,img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70',alt:'Современный загородный дом в минималистичном стиле с зелёной лужайкой',
   meta:[['Дом','380 м²'],['Участок','18 соток'],['Спальни','5'],['Год дома','2022'],['Потолки','3,4 м'],['Гараж','2 авто']],
   desc:'Скандинавский минимализм в самом зелёном посёлке Новой Риги: тёплый контур, панорамные окна на собственный лес, кухня Bulthaup, умный дом Loxone. Посёлок с набережной, теннисом и школой — 25 минут до Москва-Сити.',
   features:['Умный дом Loxone','Лес на участке','Набережная в посёлке','Школа рядом']},
- {id:'tverskaya',cat:'comm',status:'Инвестпроект',title:'Стрит-ритейл на Тверской',loc:'Москва, Тверская ул. · 1-я линия',price:120000000,img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=70',alt:'Витрина и торговый зал помещения стрит-ритейла',
+ {id:'tverskaya',n:6,cat:'comm',status:'Инвестпроект',title:'Стрит-ритейл на Тверской',loc:'Москва, Тверская ул. · 1-я линия',price:120000000,img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=70',alt:'Витрина и торговый зал помещения стрит-ритейла',
   meta:[['Площадь','145 м²'],['Этаж','1-й'],['Витрины','12 м'],['Трафик','40 000/день'],['Арендатор','Федеральный'],['Доходность','11% годовых']],
   desc:'Готовый арендный бизнес на главной улице страны: действующий федеральный арендатор, договор на 7 лет с индексацией, витрины 12 метров, отдельный вход. Окупаемость 9 лет, расчёт финмодели — по запросу.',
   features:['ГАБ с арендатором','Договор 7 лет','Витрины 12 м','Отдельный вход']}
@@ -983,12 +995,26 @@ try{
   if(Array.isArray(raw))favs=raw.filter(function(id){return PROPERTIES.some(function(p){return p.id===id;});});
 }catch(e){favs=[];}
 var grid=$('#propGrid'),empty=$('#catEmpty'),countEl=$('#catCount'),favCount=$('#favCount');
+/* Кандидаты фото: любые реальные имена/расположения в репозитории, затем CDN, затем SVG */
+function candidates(p){
+  return ['images/'+p.n+'.jpg',p.n+'.jpg',p.n+'.jpg.jpg','images/'+p.n+'.jpg.jpg',p.img];
+}
+function advanceImg(im){
+  var list=im.dataset.cands.split('|'),i=parseInt(im.dataset.i,10)+1;
+  if(i<list.length){im.dataset.i=String(i);im.src=list[i];}
+  else{im.hidden=true;}
+}
+function armImg(im){
+  im.addEventListener('error',function(){advanceImg(im);});
+  if(im.complete&&im.naturalWidth===0)advanceImg(im);
+}
 function cardHTML(p,i){
   var on=favs.indexOf(p.id)!==-1;
   var num=(i+1<10?'0':'')+(i+1);
+  var cands=candidates(p);
   return '<article class="prop">'+
    '<div class="prop-art art-'+p.cat+'"><svg class="art-fallback" viewBox="0 0 400 250" aria-hidden="true"><use href="#art-'+p.cat+'"/></svg>'+
-   '<img class="prop-img" src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async">'+
+   '<img class="prop-img" src="'+cands[0]+'" data-cands="'+cands.join('|')+'" data-i="0" alt="'+p.alt+'" loading="lazy" decoding="async">'+
    '<span class="prop-num" aria-hidden="true">'+num+'</span>'+
    '<button type="button" class="fav-btn'+(on?' on':'')+'" data-fav="'+p.id+'" aria-pressed="'+on+'" aria-label="В избранное"><svg class="ic ic-sm"><use href="#i-heart"/></svg></button></div>'+
    '<div class="prop-body"><span class="prop-status">'+p.status+'</span>'+
@@ -1007,10 +1033,7 @@ function renderCatalog(){
   else if(state.sort==='price-desc')list.sort(function(a,b){return b.price-a.price;});
   else if(state.sort==='area-desc')list.sort(function(a,b){return parseInt(b.meta[0][1],10)-parseInt(a.meta[0][1],10);});
   grid.innerHTML=list.map(cardHTML).join('');
-  $$('img.prop-img',grid).forEach(function(im){
-    im.addEventListener('error',function(){im.hidden=true;});
-    if(im.complete&&im.naturalWidth===0)im.hidden=true;
-  });
+  $$('img.prop-img',grid).forEach(armImg);
   empty.hidden=list.length>0;
   if(!list.length){
     $('#catEmptyText').textContent=state.fav
@@ -1021,8 +1044,6 @@ function renderCatalog(){
   favCount.textContent=favs.length;
   favCount.hidden=favs.length===0;
 }
-/* ФИКС: обработчик категорий слушает только чипы с data-cat,
-   поэтому кнопка «Избранное» больше не сбрасывает категорию в undefined */
 $$('.filter-chip[data-cat]').forEach(function(b){b.addEventListener('click',function(){
   state.cat=b.dataset.cat;
   $$('.filter-chip[data-cat]').forEach(function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
@@ -1069,12 +1090,12 @@ function openProperty(id){
   var art=$('#pdArt');
   art.className='pd-art art-'+p.cat;
   $('#pdArtUse').setAttribute('href','#art-'+p.cat);
-  var pi=$('#pdImg');
-  pi.hidden=false;pi.alt=p.alt;pi.src=p.img;
-  if(pi.complete&&pi.naturalWidth===0)pi.hidden=true;
+  var pi=$('#pdImg'),cands=candidates(p);
+  pi.hidden=false;pi.alt=p.alt;pi.dataset.cands=cands.join('|');pi.dataset.i='0';pi.src=cands[0];
+  if(pi.complete&&pi.naturalWidth===0)advanceImg(pi);
   openDlg(propDlg);
 }
-$('#pdImg').addEventListener('error',function(){this.hidden=true;});
+$('#pdImg').addEventListener('error',function(){advanceImg(this);});
 $('#pdClose').addEventListener('click',function(){closeDlg(propDlg);});
 propDlg.addEventListener('click',function(e){if(e.target===propDlg)closeDlg(propDlg);});
 $('#pdBook').addEventListener('click',function(){
